@@ -1,0 +1,57 @@
+package miniProjetoProdutos.dominio;
+
+public class Produto {
+
+    private String nome;
+    private double preco;
+    private int quantidade;
+
+    public void setNome(String nome) {
+        if (nome == null || nome.trim().isEmpty()) {
+            System.out.println("Erro: o nome não pode ser nulo, vazio ou conter apenas espaços.");
+            return;
+        }
+        this.nome = nome;
+    }
+
+    public void setPreco(double preco) {
+        if (Double.isNaN(preco) || Double.isInfinite(preco) || preco < 0) {
+            System.out.println("Erro: o preço não pode ser negativo.");
+            return;
+        }
+        this.preco = preco;
+    }
+
+    public void setQuantidade(int quantidade) {
+        if (quantidade < 0) {
+            System.out.println("Erro: a quantidade não pode ser negativa.");
+            return;
+        }
+        this.quantidade = quantidade;
+    }
+
+    public String getNome() {
+        return nome;
+    }
+
+    public double getPreco() {
+        return preco;
+    }
+
+    public int getQuantidade() {
+        return quantidade;
+    }
+
+    public double calcularValorEstoque() {
+        return this.preco * this.quantidade;
+    }
+
+    // Desafio extra
+    public void adicionarEstoque(int quantidade) {
+        if (quantidade <= 0) {
+            System.out.println("Erro: a quantidade a adicionar deve ser positiva.");
+            return;
+        }
+        this.quantidade += quantidade;
+    }
+}
